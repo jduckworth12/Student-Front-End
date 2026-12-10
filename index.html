@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Directory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <script src="js/constants/urlConstants.js"></script>
+    <script src="js/models/classes.js"></script>
+    <script src="js/views/views.js"></script>
+    <script src="js/services/services.js"></script>
+    <script>
+        addEventListener("DOMContentLoaded", (event) => {loadStudents()});
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Students</h1>
+    </header>
+    <main>
+      <table id="studentTable">
+        <thead id="studentTableHeader">
+            <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Graduation Year</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="studentTableBody">
+        </tbody>
+      </table>
+        <div class="actionBar">
+            <button class="btn btn-open" onClick="showStudentPopup()">+ Create Student</button>
+        </div>
+    </main>
+      <!--Model Create Student Modal-->
+      <section id="newStudentPopup" class="modal hidden">
+          <div class="flex">
+              <h2 id="popupTitle">Add a Student</h2>
+              <button class="btn-close" onClick="hideStudentPopup()">⨉</button>
+          </div>
+          <div>
+          <form id="studentForm" action="javascript:submitStudent()">
+              <input type="hidden" id="studentId"/>
+              <div class="formField">
+                  <label for="studentName">Student Name</label>
+                  <input type="text" id="studentName" placeholder="Enter Name" required/>
+              </div>
+              <div class="formField">
+                  <label for="studentGradYear">Graduation Year</label>
+                  <select id="studentGradYear" required>
+                      <option value="" disabled selected>Select Graduation Year</option>
+                      <option value="2024">2024</option>
+                      <option value="2025">2025</option>
+                      <option value="2026">2026</option>
+                      <option value="2027">2027</option>
+                      <option value="2028">2028</option>
+                  </select>
+              </div>
+              <div class="formField">
+                <button class="btn">Submit</button>
+              </div>
+            </form>
+          </div>
+      </section>
+
+      <div class="overlay hidden"></div>
+</body>
+</html>
